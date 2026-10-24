@@ -17,6 +17,10 @@ public class FStaticMeshRenderData
 
     public FStaticMeshLODResources[]? LODs;
     public FNaniteResources? NaniteResources;
+    // UE 5.5+ can serialize a separate ray-tracing proxy after Nanite data.
+    // Retain both its presence flag and payload for cooked-mesh inspection.
+    public bool bHasRayTracingProxy;
+    public FStaticMeshRayTracingProxy? RayTracingProxy;
     public FBoxSphereBounds? Bounds;
     public bool bLODsShareStaticLighting;
     public float[] ScreenSize = [];
@@ -77,10 +81,10 @@ public class FStaticMeshRenderData
 
             if (Ar.Game >= GAME_UE5_5)
             {
-                var bHasRayTracingProxy = Ar.ReadBoolean();
+                bHasRayTracingProxy = Ar.ReadBoolean();
                 if (bHasRayTracingProxy)
                 {
-                    _ = new FStaticMeshRayTracingProxy(Ar); // RayTracingProxy
+                    RayTracingProxy = new FStaticMeshRayTracingProxy(Ar);
                 }
             }
 

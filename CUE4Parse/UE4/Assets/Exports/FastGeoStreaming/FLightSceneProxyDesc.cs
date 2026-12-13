@@ -14,7 +14,7 @@ public enum ELightRenderingQuality : byte
     Low,
 };
 
-public enum ECastRayTracedShadow
+public enum ECastRayTracedShadow : byte
 {
     /** Ray traced shadows disabled for this light */
     Disabled,
@@ -23,7 +23,7 @@ public enum ECastRayTracedShadow
     /** Ray traced shadows enabled for this light */
     Enabled,
 }
-public enum EMegaLightsShadowMethod
+public enum EMegaLightsShadowMethod : byte
 {
     /** Recommended. Uses the default MegaLights shadow method. */
     Default,

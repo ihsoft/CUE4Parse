@@ -5,13 +5,16 @@ namespace CUE4Parse.UE4.Assets.Exports.StaticMesh;
 
 public class FStaticMeshRayTracingProxy
 {
+    // UE records whether this proxy reuses the mesh's rendering LODs. Keep the
+    // value available so inspection tools can describe the cooked proxy.
+    public bool bUsingRenderingLODs;
     public FStaticMeshRayTracingProxyLOD[] LODs;
     
     public FStaticMeshRayTracingProxy(FAssetArchive Ar)
     {
         var stripFlags = new FStripDataFlags(Ar);
 
-        var bUsingRenderingLODs = Ar.ReadBoolean();
+        bUsingRenderingLODs = Ar.ReadBoolean();
 
         if (!stripFlags.IsAudioVisualDataStripped())
         {

@@ -8,6 +8,9 @@ public class FFastGeoHLOD : FFastGeoComponentCluster
     public FGuid SourceCellGuid;
     public FGuid StandaloneHLODGuid;
     public FGuid? CustomHLODGuid;
+    public EHLODGuidType? HLODGuidType;
+
+    public enum EHLODGuidType : byte { None, Standalone, Custom }
 
     public FFastGeoHLOD(FFastGeoArchive Ar) : base(Ar)
     {
@@ -18,7 +21,18 @@ public class FFastGeoHLOD : FFastGeoComponentCluster
         }
         bRequireWarmup = Ar.ReadBoolean();
         SourceCellGuid = Ar.Read<FGuid>();
-        StandaloneHLODGuid = Ar.Read<FGuid>();
-        if (Ar.Game is >= GAME_UE5_7) CustomHLODGuid = Ar.Read<FGuid>();
+        var guid = Ar.Read<FGuid>();
+        // UE 5.8 stores one GUID followed by its type instead of two GUIDs.
+        if (Ar.Game is >= GAME_UE5_8 and < GAME_UE6_0)
+        {
+            HLODGuidType = Ar.Read<EHLODGuidType>();
+            if (HLODGuidType == EHLODGuidType.Custom) CustomHLODGuid = guid;
+            else StandaloneHLODGuid = guid;
+        }
+        else
+        {
+            StandaloneHLODGuid = guid;
+            if (Ar.Game >= GAME_UE5_7) CustomHLODGuid = Ar.Read<FGuid>();
+        }
     }
 }

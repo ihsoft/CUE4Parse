@@ -59,8 +59,9 @@ public class FFieldPath
 
         if (ResolvedOwner.IsNull)
         {
-            //if (Path.Count > 0) Log.Warning("");
-            writer.WriteNull();
+            // A cooked field path can retain its name even when the owner was stripped.
+            if (Path.Length > 0) serializer.Serialize(writer, this);
+            else writer.WriteNull();
             return;
         }
 

@@ -19,6 +19,10 @@ public class FField
         Name = Ar.ReadFName();
         if (Ar.Game < GAME_UE5_8 || !Ar.IsFilterEditorOnly)
             Flags = Ar.Read<EObjectFlags>();
+
+        // Uncooked fields serialize their optional metadata after the flags.
+        if (Ar.Game >= GAME_UE5_8 && !Ar.IsFilterEditorOnly && !Ar.IsLoadingFromCookedPackage && Ar.ReadBoolean())
+            _ = Ar.ReadMap(Ar.ReadFName, Ar.ReadFString);
     }
 
     protected internal virtual void WriteJson(JsonWriter writer, JsonSerializer serializer)
